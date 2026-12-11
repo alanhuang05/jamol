@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥🔥 OLIVER 🔥🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Press+Start+2P&family=Creepster&family=Rubik+Glitch&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; overflow-x: hidden; }
+  body {
+    font-family: "Comic Sans MS", "Comic Neue", cursive;
+    color: #ff0;
+    background: #f00 url("images/oliver2.webp") center / cover fixed no-repeat;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><text y='38' font-size='38'>🪵</text></svg>") 16 16, auto;
+  }
+  /* flashing color overlay on top of the giant Oliver */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    animation: strobe .3s steps(1) infinite;
+    mix-blend-mode: hard-light; opacity: .45;
+  }
+  @keyframes strobe { 0% { background: #f00; } 25% { background: #ff0; } 50% { background: #0f0; } 75% { background: #f0f; } }
+
+  @keyframes flash { 0%,49% { color: #f00; text-shadow: 0 0 8px #f00, 0 0 25px #f00, 4px 4px 0 #000; } 50%,100% { color: #ff0; text-shadow: 4px 4px 0 #f00; } }
+  @keyframes flashbg { 0%,49% { background: #f00; color: #ff0; } 50%,100% { background: #ff0; color: #f00; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wobble { 0%,100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.12); } }
+  @keyframes shake { 0%,100% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-6px,4px) rotate(-2deg); } 50% { transform: translate(6px,-4px) rotate(2deg); } 75% { transform: translate(-4px,-6px); } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-40px); } }
+  @keyframes hue { to { filter: hue-rotate(360deg) saturate(3); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+  @keyframes marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+  @keyframes zoom { 0%,100% { transform: scale(.6) rotate(-20deg); } 50% { transform: scale(1.4) rotate(20deg); } }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .flash { animation: flash .25s steps(1) infinite; }
+  .flashbg { animation: flashbg .25s steps(1) infinite; }
+  .spin { animation: spin 3s linear infinite; }
+  .wobble { animation: wobble .7s ease-in-out infinite; }
+  .shake { animation: shake .15s linear infinite; }
+  .bounce { animation: bounce .7s ease-in-out infinite; }
+  .hue { animation: hue 1.5s linear infinite; }
+  .pulse { animation: pulse .5s ease-in-out infinite; }
+  .zoom { animation: zoom 1.2s ease-in-out infinite; }
+  .blink { animation: blink .4s steps(1) infinite; }
+
+  .marquee {
+    overflow: hidden; white-space: nowrap; background: #000;
+    border: 6px dashed #f00; font-family: "Press Start 2P", monospace; font-size: 18px; padding: 12px 0;
+  }
+  .marquee span { display: inline-block; animation: marquee 10s linear infinite; }
+  .marquee.fast span { animation-duration: 5s; }
+  .marquee.rev span { animation-direction: reverse; }
+
+  header { text-align: center; padding: 20px 10px; }
+  h1 {
+    font-family: "Rubik Glitch", "Bangers", cursive; font-size: clamp(70px, 20vw, 260px);
+    margin: 0; line-height: .85; -webkit-text-stroke: 4px #000;
+  }
+  .giant-red {
+    font-family: Impact, "Bangers", sans-serif; font-size: clamp(34px, 8vw, 100px);
+    text-transform: uppercase; margin: 10px 0; -webkit-text-stroke: 2px #000;
+  }
+  section {
+    max-width: 1200px; margin: 50px auto; padding: 20px 14px; position: relative;
+    background: rgba(0,0,0,.55); border: 12px groove #f00;
+  }
+  section:nth-of-type(3n) { border: 12px dotted #0f0; background: rgba(255,0,255,.35); transform: rotate(-2deg); }
+  section:nth-of-type(3n+1) { border: 12px double #ff0; background: rgba(0,0,255,.35); transform: rotate(1.5deg); }
+  h2 {
+    font-family: "Creepster", "Bangers", cursive; font-size: clamp(42px, 9vw, 110px);
+    text-align: center; margin: 0 0 12px; -webkit-text-stroke: 2px #000;
+  }
+  p { font-size: clamp(18px, 2.6vw, 28px); font-weight: bold; text-shadow: 3px 3px 0 #000; }
+  marquee { font-size: 30px; }
+
+  /* image piles */
+  .pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0; }
+  .pile img {
+    width: clamp(130px, 22vw, 260px); height: clamp(110px, 17vw, 200px); object-fit: cover;
+    border: 8px solid; border-image: linear-gradient(45deg, #f00, #ff0, #0f0, #0ff, #f0f) 1;
+    box-shadow: 10px 10px 0 #000;
+  }
+  .pile img:nth-child(odd) { transform: rotate(-7deg); }
+  .pile img:nth-child(3n) { transform: rotate(9deg) scale(1.1); }
+  .pile img:hover { transform: scale(1.6) rotate(360deg); z-index: 5; transition: transform .4s; }
+
+  .label {
+    display: inline-block; font-family: Impact, sans-serif; font-size: clamp(22px, 4vw, 40px);
+    padding: 6px 16px; border: 5px solid #000; margin: 6px; transform: rotate(-4deg);
+  }
+
+  .vs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .vs img { width: min(380px, 85vw); border: 14px ridge #ff0; }
+  .vs .vs-text { font-family: "Bangers"; font-size: clamp(90px, 18vw, 200px); }
+
+  .btn {
+    font-family: "Bangers"; font-size: clamp(30px, 5vw, 54px); padding: 14px 30px;
+    border: 8px outset #ff0; cursor: pointer; background: #f00; color: #ff0; margin: 10px;
+  }
+
+  .floater { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 6px solid #f00; }
+  .click-pop {
+    position: fixed; z-index: 3000; pointer-events: none; font-family: "Bangers"; font-size: 60px;
+    -webkit-text-stroke: 3px #000; animation: popup 1s ease-out forwards;
+  }
+  @keyframes popup { from { opacity: 1; transform: translate(-50%,-50%) scale(.4) rotate(-15deg); } to { opacity: 0; transform: translate(-50%,-250%) scale(2) rotate(15deg); } }
+  .sparkle { position: fixed; pointer-events: none; z-index: 2999; font-size: 30px; animation: fall .9s linear forwards; }
+  @keyframes fall { to { transform: translateY(100px) rotate(360deg); opacity: 0; } }
+
+  /* Win95 popup spam */
+  .win {
+    position: fixed; z-index: 2000; width: min(330px, 88vw); background: #c0c0c0; color: #000;
+    border: 3px outset #fff; font-family: Tahoma, "MS Sans Serif", sans-serif; box-shadow: 6px 6px 0 #000;
+    animation: popin .15s ease-out;
+  }
+  @keyframes popin { from { transform: scale(.2); } to { transform: scale(1); } }
+  .win .tb { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; padding: 3px 6px; font-weight: bold; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .win .tb button { font-weight: bold; padding: 0 6px; cursor: pointer; }
+  .win .bd { padding: 10px; text-align: center; font-size: 15px; }
+  .win .bd img { width: 100%; max-height: 150px; object-fit: cover; border: 2px inset #fff; }
+  .win .bd b { color: #f00; font-size: 20px; display: block; margin: 6px 0; animation: blink .4s steps(1) infinite; }
+  .win .ok { margin-top: 6px; padding: 4px 22px; cursor: pointer; }
+
+  .counter { font-family: "Press Start 2P"; background: #000; color: #0f0; display: inline-block; padding: 12px; border: 4px inset #888; font-size: 20px; }
+  footer { text-align: center; padding: 30px 10px 80px; background: rgba(0,0,0,.6); }
+
+  #enter {
+    position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; flex-direction: column;
+    background: #f00 url("images/tungtung.png") center / contain no-repeat; cursor: pointer; text-align: center;
+  }
+  #enter div { font-family: Impact, "Bangers"; font-size: clamp(40px, 10vw, 120px); -webkit-text-stroke: 3px #000; background: rgba(0,0,0,.4); padding: 10px 20px; }
+  #mute { position: fixed; bottom: 8px; left: 8px; z-index: 4000; font-size: 22px; background: #ff0; border: 3px outset #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<audio id="song" src="orb yes 2.wav" loop autoplay preload="auto"></audio>
+<div id="enter"><div class="flash">CLICK ANYWHERE TO ENTER OLIVER</div><div class="flash" style="font-size:clamp(24px,5vw,60px)">🔊 TURN YOUR VOLUME UP 🔊</div></div>
+<button id="mute" title="mute">🔊</button>
+
+<div class="marquee fast"><span class="flash">🚨🚨🚨 WARNING WARNING WARNING 🚨🚨🚨 OLIVER DETECTED 🚨🚨🚨 TUNG TUNG TUNG SAHUR 🚨🚨🚨 THIS IS NOT A DRILL 🚨🚨🚨 TEXAS ROADHOUSE ROLL SHORTAGE NATIONWIDE 🚨🚨🚨</span></div>
+<marquee behavior="alternate" scrollamount="25" class="flash" style="background:#000;font-family:Impact">OLIVER OLIVER OLIVER OLIVER OLIVER OLIVER OLIVER OLIVER</marquee>
+
+<header>
+  <h1 class="flash shake">OLIVER</h1>
+  <div class="giant-red flash">!!!THE GREATEST MAN WHO EVER LIVED!!!</div>
+  <div class="giant-red hue" style="color:#0ff">★彡 TUNG TUNG TUNG SAHUR IRL 彡★</div>
+  <button class="btn pulse flashbg" id="tungBtn">🥁 PRESS FOR TUNG TUNG TUNG 🥁</button>
+  <div class="pile">
+    <img src="images/oliver1.webp" alt="Oliver" class="shake">
+    <img src="images/tungtung.png" alt="Tung Tung Tung Sahur" class="spin">
+    <img src="images/oliver2.webp" alt="Oliver" class="hue">
+    <img src="images/oliver1.webp" alt="Oliver" class="zoom">
+    <img src="images/tungtung.png" alt="Tung Tung Tung Sahur" class="wobble">
+  </div>
+</header>
+
+<div class="marquee rev"><span style="color:#0f0">🎮 LEAGUE 🎮 APEX 🎮 ROBLOX 🎮 VALORANT 🏋️ PLANET FITNESS 🍖 TEXAS ROADHOUSE 🦞 RED LOBSTER 🍗 POPEYES 🍣 SUSHI CLUB 🥙 JAWDI GRILL 🃏 POKER 🎩 MONOPOLY 🦎 SECRET HITLER 🎮</span></div>
+
+<section>
+  <h2 class="flash">🚨 SEPARATED AT BIRTH?!?! 🚨</h2>
+  <div class="vs">
+    <img src="images/oliver2.webp" alt="Oliver" class="wobble">
+    <div class="vs-text flash spin">VS</div>
+    <img src="images/tungtung.png" alt="Tung Tung Tung Sahur" class="wobble" style="animation-delay:.3s">
+  </div>
+  <p class="flash" style="text-align:center;font-family:Bangers;font-size:clamp(34px,7vw,80px)">TUNG TUNG TUNG TUNG TUNG TUNG TUNG TUNG TUNG SAHUR!!!!!!</p>
+  <p style="text-align:center">SCIENTISTS CONFIRM: <span class="flash">99.9% SAME GUY</span>. THE OTHER 0.1% IS THE BAT.</p>
+</section>
+
+<marquee scrollamount="40" class="flashbg" style="font-family:Impact;font-size:44px">🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥</marquee>
+
+<section>
+  <h2 class="flash">🎮 GAMER GOD 🎮</h2>
+  <div style="text-align:center">
+    <span class="label flashbg">APEX: HOT DROPS ONLY</span>
+    <span class="label flashbg" style="transform:rotate(5deg)">LEAGUE: "MY TEAM IS TROLLING"</span>
+    <span class="label flashbg">VALORANT: "HE'S ONE!!!"</span>
+    <span class="label flashbg" style="transform:rotate(3deg)">ROBLOX: ZERO SHAME</span>
+  </div>
+  <div class="pile">
+    <img src="images/apex1.jpg" alt="Apex Legends">
+    <img src="images/apexlogo.png" alt="Apex Legends logo" class="pulse">
+    <img src="images/lol1.jpg" alt="League of Legends Worlds">
+    <img src="images/lol2.jpg" alt="League of Legends fans">
+    <img src="images/valorant1.jpg" alt="Valorant Champions">
+    <img src="images/roblox1.jpg" alt="Roblox avatar" class="bounce">
+    <img src="images/roblox2.jpg" alt="Roblox HQ">
+    <img src="images/oliver1.webp" alt="Oliver gaming" class="shake">
+  </div>
+  <p style="text-align:center" class="flash">K/D RATIO: YES ★ RANK: CHALLENGER (IN HIS HEART) ★ "ONE MORE GAME" SAID: 4,000,000 TIMES</p>
+</section>
+
+<section>
+  <h2 class="flash">💪 PLANET FITNESS 💪</h2>
+  <div class="pile">
+    <img src="images/pf1.jpg" alt="Planet Fitness">
+    <img src="images/pf2.jpg" alt="Planet Fitness">
+    <img src="images/oliver1.webp" alt="Oliver" class="pulse">
+  </div>
+  <p style="text-align:center"><span class="flash">LUNK ALARM GOES OFF WHEN HE WALKS IN.</span> FREE PIZZA MONDAY: <span class="blink">NEVER MISSED.</span> LEG DAY: <span class="flash">UNCONFIRMED.</span></p>
+</section>
+
+<marquee direction="right" scrollamount="30" class="flash" style="background:#000;font-family:Impact;font-size:44px">🍖🧈 ROLLS ROLLS ROLLS ROLLS ROLLS ROLLS ROLLS ROLLS 🧈🍖</marquee>
+
+<section>
+  <h2 class="flash">🍖 FOOD 🍖 FOOD 🍖 FOOD 🍖</h2>
+  <div style="text-align:center">
+    <span class="label flashbg">TEXAS ROADHOUSE: S+++</span>
+    <span class="label flashbg">RED LOBSTER: S+++</span>
+    <span class="label flashbg">POPEYES: S+++</span>
+    <span class="label flashbg">SUSHI CLUB: S+++</span>
+    <span class="label flashbg">JAWDI GRILL: S+++</span>
+  </div>
+  <div class="pile">
+    <img src="images/roadhouse1.jpg" alt="Texas Roadhouse" class="wobble">
+    <img src="images/roadhouse2.jpg" alt="Texas Roadhouse">
+    <img src="images/roadhouse3.jpg" alt="Texas Roadhouse">
+    <img src="images/redlobster1.jpg" alt="Red Lobster lobster tank">
+    <img src="images/redlobster2.jpg" alt="Red Lobster">
+    <img src="images/biscuits.jpg" alt="Cheddar Bay Biscuits" class="pulse">
+    <img src="images/popeyes1.jpg" alt="Popeyes">
+    <img src="images/popeyes2.jpg" alt="Popeyes Cajun fries">
+    <img src="images/sushi1.jpg" alt="Sushi" class="spin">
+    <img src="images/shawarma.jpg" alt="Shawarma (Jawdi Grill vibes)">
+    <img src="images/oliver2.webp" alt="Oliver thinking about food" class="shake">
+  </div>
+  <p style="text-align:center">TEXAS ROADHOUSE ROLLS EATEN: <span class="counter" id="rolls">0</span></p>
+  <p style="text-align:center" class="flash">CHEDDAR BAY BISCUITS ARE A FOOD GROUP. THIS IS FACT.</p>
+</section>
+
+<section>
+  <h2 class="flash">🎲 GAME NIGHT 🎲</h2>
+  <div style="text-align:center">
+    <span class="label flashbg">SECRET HITLER: "I'M LIBERAL I SWEAR"</span>
+    <span class="label flashbg">POKER: ALL IN 7-2 OFFSUIT</span>
+    <span class="label flashbg">MONOPOLY: FRIENDSHIP ENDER</span>
+  </div>
+  <div class="pile">
+    <img src="images/poker1.jpg" alt="Poker">
+    <img src="images/poker2.jpg" alt="Poker chips" class="spin">
+    <img src="images/monopoly1.jpg" alt="Monopoly">
+    <img src="images/monopoly2.jpg" alt="Monopoly board">
+    <img src="images/tungtung.png" alt="Tung Tung Tung Sahur" class="bounce">
+  </div>
+  <p style="text-align:center"><span class="flash">"I DREW THREE RED, I HAD NO CHOICE"</span> — OLIVER, PASSING HIS 5TH FASCIST POLICY</p>
+</section>
+
+<section>
+  <h2 class="flash">📸 OLIVER OVERLOAD 📸</h2>
+  <div class="pile" id="overload"></div>
+</section>
+
+<div class="marquee fast"><span class="flash">❤️❤️❤️ WE LOVE YOU OLIVER ❤️❤️❤️ NEVER CHANGE ❤️❤️❤️ (EXCEPT IN SECRET HITLER) ❤️❤️❤️ TUNG TUNG TUNG SAHUR ❤️❤️❤️</span></div>
+
+<footer>
+  <p class="flash">YOU ARE VISITOR NUMBER</p>
+  <div class="counter" id="visits">0000001</div>
+  <p class="blink" style="font-family:'Press Start 2P';font-size:14px">BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 @ 640x480</p>
+  <p>MADE WITH ❤️🧈🪵 BY THE HOMIES</p>
+</footer>
+
+<script>
+  const IMGS = ["images/oliver1.webp","images/oliver2.webp","images/tungtung.png","images/roadhouse1.jpg","images/roadhouse2.jpg","images/roadhouse3.jpg","images/redlobster1.jpg","images/redlobster2.jpg","images/biscuits.jpg","images/popeyes1.jpg","images/popeyes2.jpg","images/sushi1.jpg","images/shawarma.jpg","images/apex1.jpg","images/apexlogo.png","images/lol1.jpg","images/lol2.jpg","images/valorant1.jpg","images/roblox1.jpg","images/roblox2.jpg","images/pf1.jpg","images/pf2.jpg","images/poker1.jpg","images/poker2.jpg","images/monopoly1.jpg","images/monopoly2.jpg"];
+  const OLIVER = ["images/oliver1.webp","images/oliver2.webp","images/tungtung.png"];
+  const rand = a => a[Math.floor(Math.random() * a.length)];
+  const COLORS = ["#f00","#ff0","#0f0","#f0f","#0ff","#f80"];
+  const calm = () => false;
+
+  // Hide any image that failed to download instead of showing a broken icon
+  document.querySelectorAll("img").forEach(i => i.addEventListener("error", () => i.style.display = "none"));
+
+  // ---------- MUSIC: loud + looping ----------
+  const song = document.getElementById("song");
+  const enter = document.getElementById("enter");
+  const muteBtn = document.getElementById("mute");
+  song.volume = 1.0;
+  function startSong() {
+    song.volume = 1.0;
+    return song.play().then(() => { enter.style.display = "none"; }).catch(() => { enter.style.display = "flex"; });
+  }
+  startSong();
+  // Browsers block sound until the visitor interacts, so the first click/key/tap starts it
+  ["click","keydown","touchstart","pointerdown"].forEach(ev =>
+    document.addEventListener(ev, () => { if (song.paused && !song.dataset.muted) startSong(); }, { capture: true })
+  );
+  muteBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (song.paused) { delete song.dataset.muted; startSong(); muteBtn.textContent = "🔊"; }
+    else { song.dataset.muted = "1"; song.pause(); muteBtn.textContent = "🔇"; }
+  });
+
+  // ---------- Drum "TUNG" sound ----------
+  let actx;
+  function tung(pitch = 180, when = 0) {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime + when, o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(pitch, t);
+    o.frequency.exponentialRampToValueAtTime(pitch * .45, t + .15);
+    g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .22);
+  }
+
+  const WORDS = ["TUNG!","TUNG TUNG!","SAHUR!!","GAINS!","ROLLS 🧈","GG EZ","ONE SHOT!","ALL IN!","OLIVER!!","🦞🦞🦞","🍗","BOOM!","HE'S ONE!","FF15","LIBERAL??"];
+  function pop(x, y, text) {
+    const el = document.createElement("div");
+    el.className = "click-pop";
+    el.textContent = text || rand(WORDS);
+    el.style.left = x + "px"; el.style.top = y + "px"; el.style.color = rand(COLORS);
+    document.body.appendChild(el); setTimeout(() => el.remove(), 1000);
+  }
+  document.addEventListener("click", e => {
+    for (let i = 0; i < 3; i++) pop(e.clientX + (Math.random() - .5) * 120, e.clientY + (Math.random() - .5) * 120);
+    tung(150 + Math.random() * 120);
+    if (Math.random() < .5) spawnWin();
+  });
+  document.getElementById("tungBtn").addEventListener("click", e => {
+    e.stopPropagation();
+    for (let i = 0; i < 9; i++) tung(200 + (i % 3) * 20, i * .18);
+    tung(120, 1.72); tung(90, 1.92);
+    for (let i = 0; i < 20; i++) setTimeout(() => pop(Math.random() * innerWidth, Math.random() * innerHeight, i < 15 ? "TUNG" : "SAHUR!!!"), i * 100);
+    for (let i = 0; i < 6; i++) setTimeout(spawnWin, i * 150);
+  });
+
+  // ---------- Cursor trail ----------
+  const TRAIL = ["✨","🪵","⭐","🧈","💥","🔥","🦞","🍗","🎮"];
+  let last = 0;
+  document.addEventListener("mousemove", e => {
+    const now = Date.now(); if (now - last < 25) return; last = now;
+    const s = document.createElement("div");
+    s.className = "sparkle"; s.textContent = rand(TRAIL);
+    s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  });
+
+  // ---------- Bouncing heads (DVD logo style) ----------
+  const floaters = [...OLIVER, ...OLIVER, "images/roadhouse1.jpg", "images/apexlogo.png", "images/biscuits.jpg"].map((src, i) => {
+    const img = document.createElement("img");
+    img.src = src; img.alt = ""; img.className = "floater";
+    img.addEventListener("error", () => img.remove());
+    document.body.appendChild(img);
+    return { el: img, x: Math.random() * (innerWidth - 150), y: Math.random() * (innerHeight - 150), dx: (i % 2 ? -1 : 1) * (3 + i * .8), dy: 2.5 + i * .6, r: 0, dr: (i % 2 ? 4 : -6) };
+  });
+  (function animate() {
+    floaters.forEach(f => {
+      const w = f.el.offsetWidth || 140;
+      f.x += f.dx; f.y += f.dy; f.r += f.dr;
+      if (f.x <= 0 || f.x + w >= innerWidth) f.dx *= -1;
+      if (f.y <= 0 || f.y + w >= innerHeight) f.dy *= -1;
+      f.x = Math.max(0, Math.min(f.x, innerWidth - w)); f.y = Math.max(0, Math.min(f.y, innerHeight - w));
+      f.el.style.transform = `translate(${f.x}px, ${f.y}px) rotate(${f.r}deg)`;
+      f.el.style.filter = `hue-rotate(${f.r}deg)`;
+    });
+    requestAnimationFrame(animate);
+  })();
+
+  // ---------- OVERLOAD gallery: every photo, many times ----------
+  const overload = document.getElementById("overload");
+  const anims = ["spin","wobble","shake","bounce","hue","pulse","zoom",""];
+  for (let i = 0; i < 40; i++) {
+    const img = document.createElement("img");
+    img.src = i % 3 === 0 ? rand(OLIVER) : rand(IMGS); img.alt = "";
+    img.className = rand(anims);
+    img.style.animationDelay = (Math.random() * -2) + "s";
+    img.addEventListener("error", () => img.style.display = "none");
+    overload.appendChild(img);
+  }
+
+  // ---------- POPUP SPAM ----------
+  const MSGS = [
+    ["⚠️ OLIVER.EXE", "CONGRATULATIONS!!!", "You are the 1,000,000th visitor! You won ONE (1) Texas Roadhouse roll. (Oliver ate it.)"],
+    ["🚨 SYSTEM ALERT", "TUNG TUNG TUNG SAHUR", "has been detected on your network."],
+    ["💪 PLANET FITNESS", "LUNK ALARM!!!", "Oliver has entered the building."],
+    ["🎮 RIOT GAMES", "YOUR TEAM IS TROLLING", "Oliver would like to surrender. Vote: YES / ALSO YES"],
+    ["🪂 APEX", "HOT DROP DETECTED", "Oliver is jumping into Fragment again."],
+    ["🦞 RED LOBSTER", "BISCUIT OVERFLOW", "Cheddar Bay Biscuit count has exceeded 64-bit integer limit."],
+    ["🍗 POPEYES", "SPICY ONLY", "Mild has been permanently banned by Oliver."],
+    ["🍣 SUSHI CLUB", "ALL YOU CAN EAT", "Oliver has taken this personally."],
+    ["🥙 JAWDI GRILL", "EXTRA SAUCE", "Extra sauce has been added. Then more. Then more."],
+    ["🦎 SECRET HITLER", "ARE YOU HITLER?", "Oliver: 'No.' (He was.)"],
+    ["🃏 POKER", "ALL IN!!!", "Oliver went all in with 7-2 offsuit. Again."],
+    ["🎩 MONOPOLY", "FRIENDSHIP ENDED", "Oliver bought Boardwalk. Game will end in 6 hours."],
+    ["🎯 VALORANT", "HE'S ONE!!!", "He was not one. He was full HP."],
+    ["🧱 ROBLOX", "ROBUX PURCHASED", "Your card has been charged $99.99. Thanks, Oliver."],
+    ["🔥 VIRUS DETECTED", "YOUR PC HAS OLIVER", "Too late. He is everywhere now."],
+    ["🥁 TUNG", "TUNG TUNG TUNG", "TUNG TUNG TUNG TUNG TUNG TUNG SAHUR"],
+  ];
+  const MAX_WINS = 45;
+  function spawnWin() {
+    const open = document.querySelectorAll(".win");
+    if (open.length >= MAX_WINS) open[0].remove();
+    const [title, head, body] = rand(MSGS);
+    const w = document.createElement("div");
+    w.className = "win";
+    w.innerHTML = `<div class="tb"><span>${title}</span><button aria-label="close">X</button></div>
+      <div class="bd"><img src="${Math.random() < .5 ? rand(OLIVER) : rand(IMGS)}" alt=""><b>${head}</b>${body}<br><button class="ok">OK</button></div>`;
+    const ww = Math.min(330, innerWidth * .88);
+    w.style.left = Math.random() * Math.max(0, innerWidth - ww) + "px";
+    w.style.top = Math.random() * Math.max(0, innerHeight - 300) + "px";
+    w.querySelector("img").addEventListener("error", e => e.target.remove());
+    // Closing a popup spawns TWO more. Classic.
+    w.querySelectorAll("button").forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation(); w.remove(); tung(260); spawnWin(); spawnWin();
+    }));
+    document.body.appendChild(w);
+  }
+  setTimeout(() => { for (let i = 0; i < 5; i++) setTimeout(spawnWin, i * 200); }, 1500);
+  setInterval(spawnWin, 1200);
+
+  // ---------- Counters ----------
+  let rolls = 0; const rollsEl = document.getElementById("rolls");
+  setInterval(() => { rolls += Math.floor(Math.random() * 97) + 3; rollsEl.textContent = rolls.toLocaleString(); }, 60);
+  let visits = 1; const visitsEl = document.getElementById("visits");
+  setInterval(() => { visits += Math.floor(Math.random() * 9999); visitsEl.textContent = String(visits).padStart(9, "0"); }, 150);
+
+  // ---------- Tab title chaos ----------
+  const TITLES = ["🔥 OLIVER 🔥","🥁 TUNG TUNG 🥁","🧈 ROLLS 🧈","💪 GAINS 💪","🎮 1 MORE GAME 🎮","🚨🚨🚨🚨🚨","(1) NEW OLIVER"];
+  let ti = 0; setInterval(() => { document.title = TITLES[ti++ % TITLES.length]; }, 500);
+
+  // ---------- Background photo swaps between Oliver pics ----------
+  let bg = 0; setInterval(() => { document.body.style.backgroundImage = `url("${OLIVER[bg++ % 2]}")`; }, 2500);
+</script>
+</body>
+</html>
