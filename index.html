@@ -131,14 +131,30 @@
     background: #f00 url("images/tungtung.png") center / contain no-repeat; cursor: pointer; text-align: center;
   }
   #enter div { font-family: Impact, "Bangers"; font-size: clamp(40px, 10vw, 120px); -webkit-text-stroke: 3px #000; background: rgba(0,0,0,.4); padding: 10px 20px; }
-  #mute { position: fixed; bottom: 8px; left: 8px; z-index: 4000; font-size: 22px; background: #ff0; border: 3px outset #fff; cursor: pointer; }
+  #mute { position: fixed; bottom: 8px; left: 8px; z-index: 4600; font-size: 22px; background: #ff0; border: 3px outset #fff; cursor: pointer; }
+
+  /* Escape hatch: kill every popup and go to the main (V1) site */
+  #escape {
+    position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 4500;
+    font-family: Impact, "Bangers", sans-serif; font-size: clamp(16px, 3vw, 26px); padding: 12px 22px;
+    background: #000; color: #fff; border: 5px outset #f00; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 0 25px #f00;
+  }
+  #mainFrame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 4550; display: none; background: #000; }
+  body.main-mode { overflow: hidden; }
+  body.main-mode .win, body.main-mode .floater, body.main-mode #escape { display: none !important; }
+
+  .mrleast { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; }
+  .mrleast img { width: min(400px, 85vw); border: 14px ridge #f00; }
 </style>
 </head>
 <body>
 
-<audio id="song" src="orb yes 2.wav" loop autoplay preload="auto"></audio>
+<audio id="song" src="orb yes 3.wav" loop autoplay preload="auto"></audio>
 <div id="enter"><div class="flash">CLICK ANYWHERE TO ENTER OLIVER</div><div class="flash" style="font-size:clamp(24px,5vw,60px)">🔊 TURN YOUR VOLUME UP 🔊</div></div>
 <button id="mute" title="mute">🔊</button>
+<button id="escape" class="pulse">🛑 CLOSE ALL POP-UPS &amp; ENTER MAIN SITE 🛑</button>
+<iframe id="mainFrame" title="Oliver tribute main site"></iframe>
 
 <div class="marquee fast"><span class="flash">🚨🚨🚨 WARNING WARNING WARNING 🚨🚨🚨 OLIVER DETECTED 🚨🚨🚨 TUNG TUNG TUNG SAHUR 🚨🚨🚨 THIS IS NOT A DRILL 🚨🚨🚨 TEXAS ROADHOUSE ROLL SHORTAGE NATIONWIDE 🚨🚨🚨</span></div>
 <marquee behavior="alternate" scrollamount="25" class="flash" style="background:#000;font-family:Impact">OLIVER OLIVER OLIVER OLIVER OLIVER OLIVER OLIVER OLIVER</marquee>
@@ -168,6 +184,20 @@
   </div>
   <p class="flash" style="text-align:center;font-family:Bangers;font-size:clamp(34px,7vw,80px)">TUNG TUNG TUNG TUNG TUNG TUNG TUNG TUNG TUNG SAHUR!!!!!!</p>
   <p style="text-align:center">SCIENTISTS CONFIRM: <span class="flash">99.9% SAME GUY</span>. THE OTHER 0.1% IS THE BAT.</p>
+</section>
+
+<section>
+  <h2 class="flash">💸 MR. LEAST 💸</h2>
+  <p style="text-align:center;font-family:Impact" class="flash">THE OPPOSITE OF MR. BEAST!!!</p>
+  <div class="mrleast">
+    <img src="images/angry-waiter.svg" alt="Cartoon of a very unhappy waiter holding a receipt: TIP $40 crossed out, REFUND??" class="shake">
+    <div style="flex:1 1 300px">
+      <p>MR. BEAST: <span style="color:#0f0">GIVES STRANGERS $10,000</span></p>
+      <p>MR. LEAST: <span class="flash">ACCIDENTALLY TIPPED THE TEXAS ROADHOUSE WAITER $40 AND THEN ASKED FOR IT BACK!!!!!</span></p>
+      <p style="color:#fff">"I GAVE A WAITER $40… THEN TOOK IT BACK" 😱😱😱 (NOT CLICKBAIT)</p>
+      <p>WAITER'S FAITH IN HUMANITY: <span class="blink" style="color:#f00">0%</span></p>
+    </div>
+  </div>
 </section>
 
 <marquee scrollamount="40" class="flashbg" style="font-family:Impact;font-size:44px">🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥 GAMER 🔥</marquee>
@@ -264,6 +294,7 @@
 
 <script>
   const IMGS = ["images/oliver1.webp","images/oliver2.webp","images/tungtung.png","images/roadhouse1.jpg","images/roadhouse2.jpg","images/roadhouse3.jpg","images/redlobster1.jpg","images/redlobster2.jpg","images/biscuits.jpg","images/popeyes1.jpg","images/popeyes2.jpg","images/sushi1.jpg","images/shawarma.jpg","images/apex1.jpg","images/apexlogo.png","images/lol1.jpg","images/lol2.jpg","images/valorant1.jpg","images/roblox1.jpg","images/roblox2.jpg","images/pf1.jpg","images/pf2.jpg","images/poker1.jpg","images/poker2.jpg","images/monopoly1.jpg","images/monopoly2.jpg"];
+  IMGS.push("images/angry-waiter.svg");
   const OLIVER = ["images/oliver1.webp","images/oliver2.webp","images/tungtung.png"];
   const rand = a => a[Math.floor(Math.random() * a.length)];
   const COLORS = ["#f00","#ff0","#0f0","#f0f","#0ff","#f80"];
@@ -387,16 +418,21 @@
     ["🧱 ROBLOX", "ROBUX PURCHASED", "Your card has been charged $99.99. Thanks, Oliver."],
     ["🔥 VIRUS DETECTED", "YOUR PC HAS OLIVER", "Too late. He is everywhere now."],
     ["🥁 TUNG", "TUNG TUNG TUNG", "TUNG TUNG TUNG TUNG TUNG TUNG SAHUR"],
+    ["💸 MR. LEAST", "REFUND REQUESTED", "Mr. Least would like his $40 tip back.", "images/angry-waiter.svg"],
+    ["💸 TEXAS ROADHOUSE", "TIP REVERSED", "Your waiter is now crying in the walk-in freezer.", "images/angry-waiter.svg"],
+    ["🎥 MR. LEAST", "NEW VIDEO", "\"I Tipped A Waiter $40 Then Took It Back\" — 0 views", "images/angry-waiter.svg"],
   ];
   const MAX_WINS = 45;
+  let mainMode = false;
   function spawnWin() {
+    if (mainMode) return;
     const open = document.querySelectorAll(".win");
     if (open.length >= MAX_WINS) open[0].remove();
-    const [title, head, body] = rand(MSGS);
+    const [title, head, body, pic] = rand(MSGS);
     const w = document.createElement("div");
     w.className = "win";
     w.innerHTML = `<div class="tb"><span>${title}</span><button aria-label="close">X</button></div>
-      <div class="bd"><img src="${Math.random() < .5 ? rand(OLIVER) : rand(IMGS)}" alt=""><b>${head}</b>${body}<br><button class="ok">OK</button></div>`;
+      <div class="bd"><img src="${pic || (Math.random() < .5 ? rand(OLIVER) : rand(IMGS))}" alt=""><b>${head}</b>${body}<br><button class="ok">OK</button></div>`;
     const ww = Math.min(330, innerWidth * .88);
     w.style.left = Math.random() * Math.max(0, innerWidth - ww) + "px";
     w.style.top = Math.random() * Math.max(0, innerHeight - 300) + "px";
@@ -409,6 +445,25 @@
   }
   setTimeout(() => { for (let i = 0; i < 5; i++) setTimeout(spawnWin, i * 200); }, 1500);
   setInterval(spawnWin, 1200);
+
+  // ---------- Escape hatch: close every popup and show the main site ----------
+  // The main site loads in a full-screen iframe so the music keeps playing.
+  const frame = document.getElementById("mainFrame");
+  document.getElementById("escape").addEventListener("click", e => {
+    e.stopPropagation();
+    mainMode = true;
+    document.querySelectorAll(".win").forEach(w => w.remove());
+    if (!frame.src) frame.src = "main.html";
+    frame.style.display = "block";
+    document.body.classList.add("main-mode");
+  });
+  window.backToChaos = () => {
+    mainMode = false;
+    frame.style.display = "none";
+    document.body.classList.remove("main-mode");
+    for (let i = 0; i < 5; i++) setTimeout(spawnWin, i * 200);
+  };
+  window.addEventListener("message", e => { if (e.data === "backToChaos") window.backToChaos(); });
 
   // ---------- Counters ----------
   let rolls = 0; const rollsEl = document.getElementById("rolls");
